@@ -1,0 +1,24 @@
+=============================================
+           RELATÓRIO DE EXECUÇÃO (MONITOR)   
+=============================================
+Filosofo 0 comeu: 21 vezes.
+Filosofo 1 comeu: 22 vezes.
+Filosofo 2 comeu: 23 vezes.
+Filosofo 3 comeu: 23 vezes.
+Filosofo 4 comeu: 22 vezes.
+---------------------------------------------
+Total de refeições servidas: 111
+Status: SUCESSO (Monitor garantiu sincronia).
+=============================================
+
+
+
+=== RELATÓRIO TAREFA 4 (MONITOR) ===
+Filosofo 0 | Comeu: 59 | Espera Média: 1108,49ms
+Filosofo 1 | Comeu: 57 | Espera Média: 1055,16ms
+Filosofo 2 | Comeu: 54 | Espera Média: 1550,26ms
+Filosofo 3 | Comeu: 55 | Espera Média: 1447,07ms
+Filosofo 4 | Comeu: 57 | Espera Média: 1182,00ms
+Total Refeições: 282
+CV (Justiça): 3,09%
+Tempo Médio Espera Global: 1263,20ms

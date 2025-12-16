@@ -1,0 +1,24 @@
+=============================================
+           RELATÓRIO DE EXECUÇÃO
+=============================================
+Filosofo 0 comeu: 18 vezes.
+Filosofo 1 comeu: 23 vezes.
+Filosofo 2 comeu: 24 vezes.
+Filosofo 3 comeu: 23 vezes.
+Filosofo 4 comeu: 20 vezes.
+---------------------------------------------
+Total de refeições servidas: 108
+Status: SUCESSO (Sem Deadlock detectado).
+=============================================
+
+
+
+=== RELATÓRIO TAREFA 2 (ASSIMETRIA) ===
+Filosofo 0 | Comeu: 52 | Espera Média: 1648,48ms
+Filosofo 1 | Comeu: 56 | Espera Média: 1373,59ms
+Filosofo 2 | Comeu: 58 | Espera Média: 1134,12ms
+Filosofo 3 | Comeu: 60 | Espera Média: 1043,48ms
+Filosofo 4 | Comeu: 52 | Espera Média: 1731,94ms
+Total Refeições: 278
+CV (Justiça): 5,76%
+Tempo Médio Espera Global: 1370,83ms

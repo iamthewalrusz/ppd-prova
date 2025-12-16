@@ -1,0 +1,24 @@
+# Tarefa 1: Jantar dos Filósofos com Deadlock
+
+## Descrição
+Esta implementação simula o clássico problema do Jantar dos Filósofos utilizando Threads em Java e `synchronized`. O objetivo é demonstrar a ocorrência de **Deadlock** (impasse).
+
+## Análise da Execução e Causa do Deadlock
+
+O log de execução capturado demonstra claramente a ocorrência da condição de **Espera Circular**, uma das quatro condições necessárias para um deadlock (Condições de Coffman).
+
+No teste realizado, observamos a seguinte sequência fatal:
+
+1.  **Posse do Primeiro Recurso:** Todos os 5 filósofos conseguiram adquirir o lock do seu `garfoEsquerdo` quase simultaneamente.
+2.  **Bloqueio no Segundo Recurso:** Imediatamente após, todos tentaram adquirir o `garfoDireito`.
+
+A cadeia de dependência circular ficou assim, baseada no log:
+
+* **Filósofo 5:** Segura Garfo 4 -> Espera Garfo 0 (Segurado pelo F1)
+* **Filósofo 1:** Segura Garfo 0 -> Espera Garfo 1 (Segurado pelo F2)
+* **Filósofo 2:** Segura Garfo 1 -> Espera Garfo 2 (Segurado pelo F3)
+* **Filósofo 3:** Segura Garfo 2 -> Espera Garfo 3 (Segurado pelo F4)
+* **Filósofo 4:** Segura Garfo 3 -> Espera Garfo 4 (Segurado pelo F5)
+
+
+Como a implementação utiliza `synchronized` aninhado sem timeout e sem detecção de impasse, nenhuma thread libera o recurso que já possui (condição de **Não Preempção** e **Posse e Espera**), resultando em um travamento total da aplicação.

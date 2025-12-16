@@ -1,0 +1,31 @@
+# Tarefa 3: Solução com Semáforos (Multiplex)
+
+## Descrição da Solução
+Nesta abordagem, utilizamos a classe `java.util.concurrent.Semaphore` para limitar a concorrência. Foi criado um semáforo com **4 permissões** (permits), embora existam 5 filósofos.
+Cada filósofo deve adquirir uma permissão (`acquire()`) antes de tentar pegar qualquer garfo. Ao terminar de comer, ele libera a permissão (`release()`).
+
+## Por que essa solução previne Deadlock?
+Esta solução baseia-se no princípio de que, para ocorrer um deadlock circular no problema dos filósofos, todos os 5 precisam estar segurando um garfo e esperando pelo próximo.
+
+Ao limitar o acesso à mesa para apenas **4 filósofos**:
+1.  No pior caso, 4 filósofos sentam e pegam seus garfos esquerdos.
+2.  Como são 5 garfos no total, necessariamente sobrará 1 garfo na mesa.
+3.  Um dos 4 filósofos sentados terá o garfo da sua direita livre (pois o vizinho que o ocuparia foi barrado pelo semáforo e nem sequer sentou à mesa).
+4.  Esse filósofo consegue comer e liberar seus garfos, quebrando qualquer possibilidade de ciclo.
+
+## Comparação com a Tarefa 2 (Assimetria)
+
+### Desempenho
+* **Tarefa 2 (Assimetria):** Total de refeições 108.
+* **Tarefa 3 (Semáforo):** Total de refeições 64.
+    * *Análise:* O desempenho tende a ser muito similar. A solução com semáforo pode ter um leve overhead de gerenciamento de thread (context switch) quando um filósofo fica bloqueado no semáforo, mas garante uma distribuição justa.
+
+### Vantagens e Desvantagens (Semáforo)
+
+**Vantagens:**
+1.  **Simplicidade de Lógica:** Não é necessário criar lógicas diferentes para filósofos pares/ímpares ou último da fila. Todos executam o mesmo código.
+2.  **Escalabilidade:** Funciona para qualquer número $N$ de filósofos, bastando configurar o semáforo para $N-1$.
+3.  **Justiça:** O semáforo do Java (se configurado com `fair=true`, ou mesmo por padrão na maioria dos casos práticos) tende a gerenciar a fila de espera, evitando que um filósofo fique barrado para sempre enquanto outros comem.
+
+**Desvantagens:**
+1.  **Subutilização Teórica:** Em um cenário específico onde os garfos livres poderiam ser usados pelo 5º filósofo (ex: filósofos 0 e 2 comendo, o 4 poderia comer), o semáforo o impede de sentar, reduzindo levemente o paralelismo máximo possível em comparação a soluções de monitor mais complexas.

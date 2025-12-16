@@ -1,0 +1,40 @@
+# Tarefa 4: Solução com Monitores e Fairness
+
+## Descrição da Solução
+Foi implementada uma classe `Mesa` que atua como um **Monitor**. Em vez de os filósofos tentarem pegar recursos (garfos) diretamente, eles solicitam permissão à Mesa. A Mesa mantém o estado de cada filósofo (`PENSANDO`, `FAMINTO`, `COMENDO`) e utiliza métodos `synchronized`, `wait()` e `notifyAll()` para orquestrar o acesso.
+
+Esta implementação segue o **Algoritmo de Tanenbaum** para o Jantar dos Filósofos.
+
+## Garantias da Solução
+
+### Prevenção de Deadlock
+O Deadlock é impossível porque a aquisição dos recursos é **atômica**.
+* Dentro do bloco `synchronized` da Mesa, o filósofo checa *ambos* os vizinhos de uma vez.
+* Ou ele pega os dois garfos (muda estado para `COMENDO`), ou ele não pega nenhum e vai dormir (`wait`).
+* Nunca acontece de um filósofo segurar um garfo e esperar pelo outro, eliminando a condição de "Hold and Wait".
+
+### Prevenção de Starvation e Fairness
+O mecanismo de prevenção de starvation está embutido no método `devolverGarfos`.
+1.  Quando um filósofo termina de comer, ele chama explicitamente o método `testar()` para seus vizinhos da esquerda e direita.
+2.  Se um vizinho estava `FAMINTO` esperando, a saída do filósofo atual vai mudar o estado do vizinho para `COMENDO` e acordá-lo (`notifyAll`).
+3.  Isso cria uma "corrente de cortesia": ao sair, eu verifico se meus vizinhos precisam comer, garantindo que ninguém fique esquecido na fila indefinidamente.
+
+## Comparação e Trade-offs
+
+| Abordagem | Previne Deadlock? | Complexidade | Performance | Observação |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tarefa 2 (Hierarquia)** | Sim | Baixa | Alta | Simples, mas a lógica fica espalhada nos filósofos. |
+| **Tarefa 3 (Semáforo)** | Sim | Média | Média/Alta | Limita a concorrência artificialmente a 4 (perda teórica de paralelismo). |
+| **Tarefa 4 (Monitor)** | Sim | Alta | Alta | **Melhor Design.** Lógica centralizada na Mesa. Separação clara entre regra de negócio (quem come) e agente (filósofo). |
+
+### Resultados Obtidos
+No teste de 2 minutos, obtivemos:
+* Total de refeições: 111
+* Distribuição:
+Filosofo 0 comeu: 21 vezes.
+Filosofo 1 comeu: 22 vezes.
+Filosofo 2 comeu: 23 vezes.
+Filosofo 3 comeu: 23 vezes.
+Filosofo 4 comeu: 22 vezes.
+
+A solução com Monitor apresentou robustez similar às outras, mas com a vantagem arquitetural de encapsular a complexidade de sincronização dentro da classe `Mesa`, deixando a classe `Filosofo` mais limpa.

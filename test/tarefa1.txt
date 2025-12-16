@@ -1,0 +1,29 @@
+Filosofo 1 começou a PENSAR (1853ms).
+Filosofo 5 começou a PENSAR (1506ms).
+Filosofo 4 começou a PENSAR (1805ms).
+Filosofo 2 começou a PENSAR (1893ms).
+Filosofo 3 começou a PENSAR (2093ms).
+
+Filosofo 5 está com fome e tentando pegar o garfo esquerdo (4)...
+Filosofo 5 PEGOU o garfo esquerdo (4).
+
+Filosofo 4 está com fome e tentando pegar o garfo esquerdo (3)...
+Filosofo 4 PEGOU o garfo esquerdo (3).
+
+Filosofo 1 está com fome e tentando pegar o garfo esquerdo (0)...
+Filosofo 1 PEGOU o garfo esquerdo (0).
+
+Filosofo 2 está com fome e tentando pegar o garfo esquerdo (1)...
+Filosofo 2 PEGOU o garfo esquerdo (1).
+
+Filosofo 5 tentando pegar o garfo direito (0)...  <-- TRAVADO (Esperando Filosofo 1)
+
+Filosofo 3 está com fome e tentando pegar o garfo esquerdo (2)...
+Filosofo 3 PEGOU o garfo esquerdo (2).
+
+Filosofo 4 tentando pegar o garfo direito (4)...  <-- TRAVADO (Esperando Filosofo 5)
+Filosofo 1 tentando pegar o garfo direito (1)...  <-- TRAVADO (Esperando Filosofo 2)
+Filosofo 2 tentando pegar o garfo direito (2)...  <-- TRAVADO (Esperando Filosofo 3)
+Filosofo 3 tentando pegar o garfo direito (3)...  <-- TRAVADO (Esperando Filosofo 4)
+
+[O SISTEMA PAROU DE RESPONDER AQUI - DEADLOCK CONFIRMADO]

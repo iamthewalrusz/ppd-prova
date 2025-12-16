@@ -1,0 +1,40 @@
+# Tarefa 2: Solução com Prevenção de Deadlock
+
+## Descrição da Solução
+Para prevenir o deadlock observado na Tarefa 1, foi implementada a técnica de **Quebra de Simetria** (Resource Hierarchy Solution).
+
+A lógica foi alterada da seguinte forma:
+1.  Os filósofos de 0 a 3 continuam pegando primeiro o garfo da **Esquerda** e depois o da **Direita**.
+2.  O **Filósofo 4** (o último da mesa) foi alterado para pegar primeiro o garfo da **Direita** e depois o da **Esquerda**.
+
+## Por que essa solução previne Deadlock?
+O deadlock acontece devido à condição de "Espera Circular". Na Tarefa 1, todos tentavam pegar o garfo à sua esquerda simultaneamente, criando um ciclo fechado (F0 espera F1 ... F4 espera F0).
+
+Ao inverter a ordem de aquisição do Filósofo 4:
+1.  O Filósofo 4 compete pelo garfo 0 (seu garfo direito) diretamente com o Filósofo 0 (para quem o garfo 0 é o esquerdo).
+2.  Se todos tentarem comer ao mesmo tempo:
+    * F0, F1, F2, F3 pegam seus garfos esquerdos.
+    * F4 **não** pega seu garfo esquerdo (garfo 4). Ele tenta pegar o garfo 0 primeiro.
+    * Se F0 já pegou o garfo 0, F4 espera sem segurar o garfo 4.
+    * Como o garfo 4 está livre, F3 pode pegá-lo (seu garfo direito), comer e liberar seus garfos.
+3.  Isso quebra o ciclo de dependência, tornando impossível o travamento total do sistema.
+
+## Possibilidade de Starvation
+Embora o Deadlock (travamento total) tenha sido eliminado, o **Starvation** (inanição) ainda é teoricamente possível, embora improvável com os tempos aleatórios definidos.
+* **Por que existe:** Se os filósofos 3 e 0 conspirarem para comer em perfeita alternância, o Filósofo 4 pode nunca conseguir pegar ambos os garfos (pois ele compete com F0 pelo garfo 0 e com F3 pelo garfo 4).
+* **Mitigação:** O uso de `Thread.sleep` com valores aleatórios (Random) reduz drasticamente a chance de sincronia perfeita necessária para causar starvation contínuo.
+
+## Comparação com Tarefa 1
+* **Tarefa 1:** Ocorreu deadlock em menos de 20 segundos de execução. O sistema parou completamente.
+* **Tarefa 2:** O sistema executou por 2 minutos ininterruptos sem travamentos. Todos os filósofos conseguiram comer múltiplas vezes.
+
+## Estatísticas de Execução
+Durante o teste de 2 minutos, obteve-se o seguinte resultado:
+
+* Filosofo 0 comeu: 18 vezes.
+* Filosofo 1 comeu: 23 vezes.
+* Filosofo 2 comeu: 24 vezes.
+* Filosofo 3 comeu: 23 vezes.
+* Filosofo 4 comeu: 20 vezes.
+
+Total: 108 refeições. A distribuição foi equilibrada, indicando que não houve starvation severo.

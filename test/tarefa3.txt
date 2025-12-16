@@ -1,0 +1,24 @@
+=============================================
+           RELATÓRIO DE EXECUÇÃO (SEMÁFORO)  
+=============================================
+Filosofo 0 comeu: 12 vezes.
+Filosofo 1 comeu: 13 vezes.
+Filosofo 2 comeu: 13 vezes.
+Filosofo 3 comeu: 14 vezes.
+Filosofo 4 comeu: 12 vezes.
+---------------------------------------------
+Total de refeições servidas: 64
+Status: SUCESSO (Sem Deadlock).
+=============================================
+
+
+
+=== RELATÓRIO TAREFA 3 (SEMÁFORO) ===
+Filosofo 0 | Comeu: 57 | Espera Média: 1263,07ms
+Filosofo 1 | Comeu: 55 | Espera Média: 1457,51ms
+Filosofo 2 | Comeu: 57 | Espera Média: 1462,51ms
+Filosofo 3 | Comeu: 56 | Espera Média: 1409,39ms
+Filosofo 4 | Comeu: 56 | Espera Média: 1361,48ms
+Total Refeições: 281
+CV (Justiça): 1,33%
+Tempo Médio Espera Global: 1390,36ms
